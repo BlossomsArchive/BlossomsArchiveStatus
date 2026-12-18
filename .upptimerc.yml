@@ -40,8 +40,10 @@ sites:
 status-website:
   baseUrl: /BlossomsArchiveStatus
   theme: light
-  logoUrl: https://avatars.githubusercontent.com/u/121033318?v=4
-  favicon: https://avatars.githubusercontent.com/u/121033318?v=4
+  logoUrl: " "
+  hideNavLogo: true
+  favicon: "data:,"
+  faviconSvg: "data:,"
   name: BlossomsArchive Status
   introTitle: "**BlossomsArchive** サービス稼働状況"
   introMessage: "BlossomsArchive が提供する各ウェブサイト・サービスのリアルタイム稼働状況と応答速度を確認できます。"
@@ -50,9 +52,10 @@ status-website:
       href: /BlossomsArchiveStatus/
     - title: 公式サイト
       href: https://blossomsarchive.com
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
   css: |
+    a[href^="https://github.com/MizuiMiduki/BlossomsArchiveStatus"] {
+      display: none;
+    }
     section.live-status article:has(a[href$="/history/mizuimiduki-site"]) {
       margin-top: 3.5rem;
     }
@@ -86,7 +89,7 @@ i18n:
   incidentOngoing: 対応中
   incidentOpenedAt: 発生日時
   incidentClosedAt: 復旧日時
-  incidentViewOnGitHub: GitHub で確認・購読する
+  incidentViewOnGitHub: ""
   incidentCommentSummary: "$DATE に $AUTHOR が投稿"
   incidentBack: ← 障害一覧に戻る
   pastIncidents: 過去の障害履歴
@@ -104,7 +107,7 @@ i18n:
   ms: ms
   loading: 読み込み中...
   navGitHub: GitHub
-  footer: "このページは[オープンソース]($REPO)で、[Upptime](https://upptime.js.org) により稼働しています。"
+  footer: "BlossomsArchive Status — Powered by [Upptime](https://upptime.js.org)"
   rateLimitExceededTitle: API レート制限に達しました
   rateLimitExceededIntro: 1時間あたりのリクエスト上限に達しました。しばらく待ってから再度アクセスするか、GitHub Personal Access Token を設定してください。
   rateLimitExceededWhatDoesErrorMean: このエラーはどういう意味ですか？
