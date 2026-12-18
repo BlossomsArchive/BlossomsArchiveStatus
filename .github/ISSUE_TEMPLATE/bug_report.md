@@ -1,40 +1,21 @@
 ---
-name: Bug report
-about: Create a report to help us improve
+name: 不具合報告
+about: ステータス監視やステータスページの不具合を報告します
 title: ''
 labels: 'bug'
-assignees: 'AnandChowdhary'
+assignees: MizuiMiduki
 
 ---
 
-<!-- If you have a question, you should use Discussions instead: https://github.com/orgs/upptime/discussions -->
+**不具合の内容**
+発生している問題の内容を記載してください。
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**再現手順**
+1. 確認したページ・対象サイト
+2. 発生した状況
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**期待する動作**
+本来どう動作するべきかを記載してください。
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
-
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
-
-**Additional context**
-Add any other context about the problem here.
+**補足情報**
+スクリーンショットや環境情報などがあれば記載してください。

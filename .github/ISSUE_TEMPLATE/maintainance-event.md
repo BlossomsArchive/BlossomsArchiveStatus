@@ -1,17 +1,17 @@
 ---
-name: Maintenance Event
-about: Schedule a work window
-title: "[Scheduled Maintenance] Site down for Maintenance"
+name: 予定メンテナンス
+about: メンテナンス予定をステータスページに登録します
+title: "[Scheduled Maintenance] メンテナンスのお知らせ"
 labels: maintenance
-assignees: ''
+assignees: MizuiMiduki
 
 ---
 
 <!--
-start: 2021-08-24T13:00:00.220Z
-end: 2021-08-24T14:00:00.220Z
-expectedDown: google, hacker-news
+start: 2026-12-20T00:00:00.000Z
+end: 2026-12-20T01:00:00.000Z
+expectedDown: blossomsarchive-official, nvnb, mizuna, games, tools, archive-2022, archive-2019, mizuimiduki-site
 -->
 
-**Additional context**
-Who/what/when/where/why is this maintenance happening
+**メンテナンス内容**
+メンテナンスの対象・目的・影響範囲を記載してください。

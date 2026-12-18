@@ -1,29 +1,156 @@
-# Change these first
-owner: BlossomsArchive # Your GitHub organization or username, where this repository lives
-repo:BlossomsArchiveStatus # The name of this repository
+# リポジトリ設定
+owner: MizuiMiduki
+repo: BlossomsArchiveStatus
+user-agent: MizuiMiduki
 
+# 障害発生時の Issue 自動アサイン先
+assignees:
+  - MizuiMiduki
+
+# 監視対象サイト
 sites:
   - name: BlossomsArchive公式サイト
     url: https://blossomsarchive.com
+    slug: blossomsarchive-official
   - name: NVNB
     url: https://nvnb.blossomsarchive.com
+    slug: nvnb
   - name: Mizuna
     url: https://mizuna.blossomsarchive.com
+    slug: mizuna
+  - name: BlossomsArchive Games
+    url: https://games.blossomsarchive.com
+    slug: games
+  - name: BlossomsArchive Tools
+    url: https://tools.blossomsarchive.com
+    slug: tools
+  - name: BlossomsArchive 旧サイト (2022)
+    url: https://2022.blossomsarchive.com
+    slug: archive-2022
+  - name: BlossomsArchive 旧サイト (2019)
+    url: https://2019.blossomsarchive.com
+    slug: archive-2019
 
+  # 別枠（個人サイト）
+  - name: mizuimiduki.site
+    url: https://mizuimiduki.site
+    slug: mizuimiduki-site
+
+# ステータスページ設定 (GitHub Pages)
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  baseUrl: /BlossomsArchiveStatus
+  theme: light
+  logoUrl: https://avatars.githubusercontent.com/u/121033318?v=4
+  favicon: https://avatars.githubusercontent.com/u/121033318?v=4
+  name: BlossomsArchive Status
+  introTitle: "**BlossomsArchive** サービス稼働状況"
+  introMessage: "BlossomsArchive が提供する各ウェブサイト・サービスのリアルタイム稼働状況と応答速度を確認できます。"
   navbar:
-    - title: Status
-      href: /
+    - title: ステータス
+      href: /BlossomsArchiveStatus/
+    - title: 公式サイト
+      href: https://blossomsarchive.com
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
+  css: |
+    section.live-status article:has(a[href$="/history/mizuimiduki-site"]) {
+      margin-top: 3.5rem;
+    }
+    section.live-status article:has(a[href$="/history/mizuimiduki-site"])::before {
+      content: "別枠";
+      position: absolute;
+      top: -2.5rem;
+      left: -0.2rem;
+      right: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      opacity: 0.75;
+      border-top: 1px solid var(--card-border-color, #e0e0e0);
+      padding-top: 0.65rem;
+      pointer-events: none;
+    }
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+# 日本語化設定 (ステータスページ & README)
+i18n:
+  locale: ja-JP
+  activeIncidents: 発生中の障害
+  allSystemsOperational: すべてのシステムは正常に稼働しています
+  degradedPerformance: 一部のシステムでパフォーマンス低下が発生しています
+  partialOutage: 一部のシステムで障害が発生しています
+  completeOutage: 大規模な障害が発生しています
+  incidentReport: "障害レポート #$NUMBER →"
+  activeIncidentSummary: "$DATE に発生（$POSTS 件の更新）"
+  incidentTitle: "障害 #$NUMBER の詳細"
+  incidentDetails: 障害の詳細
+  incidentFixed: 復旧済み
+  incidentOngoing: 対応中
+  incidentOpenedAt: 発生日時
+  incidentClosedAt: 復旧日時
+  incidentViewOnGitHub: GitHub で確認・購読する
+  incidentCommentSummary: "$DATE に $AUTHOR が投稿"
+  incidentBack: ← 障害一覧に戻る
+  pastIncidents: 過去の障害履歴
+  pastIncidentsResolved: "$MINUTES 分で復旧（$POSTS 件の更新）"
+  liveStatus: 稼働状況
+  overallUptime: "総合稼働率: $UPTIME"
+  overallUptimeTitle: 総合稼働率
+  averageResponseTime: "平均応答時間: $TIMEms"
+  averageResponseTimeTitle: 平均応答時間
+  sevelDayResponseTime: 過去7日間の応答時間
+  responseTimeMs: 応答時間 (ms)
+  up: 正常
+  down: 停止中
+  degraded: パフォーマンス低下
+  ms: ms
+  loading: 読み込み中...
+  navGitHub: GitHub
+  footer: "このページは[オープンソース]($REPO)で、[Upptime](https://upptime.js.org) により稼働しています。"
+  rateLimitExceededTitle: API レート制限に達しました
+  rateLimitExceededIntro: 1時間あたりのリクエスト上限に達しました。しばらく待ってから再度アクセスするか、GitHub Personal Access Token を設定してください。
+  rateLimitExceededWhatDoesErrorMean: このエラーはどういう意味ですか？
+  rateLimitExceededErrorMeaning: このページは GitHub API を利用して最新の稼働状況を取得しています。通常、1つの IP アドレスにつき1時間あたり60回までのリクエスト制限があります。
+  rateLimitExceededErrorHowCanFix: 解決方法は？
+  rateLimitExceededErrorFix: 1時間ほど待つと制限はリセットされます。または GitHub Personal Access Token を設定すると、1時間あたり5,000回までリクエスト可能になります。
+  rateLimitExceededGeneratePAT: Personal Access Token の作成方法
+  rateLimitExceededHasSet: Personal Access Token が設定されています。
+  rateLimitExceededRemoveToken: トークンを削除
+  rateLimitExceededGitHubPAT: GitHub Personal Access Token
+  rateLimitExceededCopyPastePAT: トークンを貼り付けてください
+  rateLimitExceededSaveToken: トークンを保存
+  errorTitle: エラーが発生しました
+  errorIntro: 最新のステータス情報の取得中にエラーが発生しました。
+  errorText: しばらくしてから再度お試しください。
+  errorHome: トップページに戻る
+  pastScheduledMaintenance: 過去の定期メンテナンス
+  scheduledMaintenance: 予定されているメンテナンス
+  scheduledMaintenanceSummaryStarted: "$DATE から開始（予定時間: $DURATION 分）"
+  scheduledMaintenanceSummaryStarts: "$DATE から開始予定（予定時間: $DURATION 分）"
+  startedAt: 開始日時
+  startsAt: 開始予定日時
+  duration: 所要時間
+  durationMin: "$DURATION 分"
+  incidentCompleted: 完了
+  incidentScheduled: 予定
+  duration24H: 24時間
+  duration7D: 7日間
+  duration30D: 30日間
+  duration1Y: 1年間
+  durationAll: 全期間
+  # README テーブル見出し・バッジ用
+  url: サイト
+  status: ステータス
+  history: 履歴
+  responseTime: 応答時間
+  responseTimeDay: 24時間応答時間
+  responseTimeWeek: 7日間応答時間
+  responseTimeMonth: 30日間応答時間
+  responseTimeYear: 1年間応答時間
+  uptime: 稼働率
+  uptimeDay: 24時間稼働率
+  uptimeWeek: 7日間稼働率
+  uptimeMonth: 30日間稼働率
+  uptimeYear: 1年間稼働率
+  responseTimeGraphAlt: 応答時間グラフ
+
+# Upptime の詳細な設定オプションについては公式ドキュメントを参照してください
+# https://upptime.js.org/docs/configuration
