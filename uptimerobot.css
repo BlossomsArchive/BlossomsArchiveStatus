@@ -1,0 +1,774 @@
+/* ==========================================================================
+   UptimeRobot-inspired Status Page Theme for Upptime (BlossomsArchiveStatus)
+   ========================================================================== */
+
+:root {
+  --ur-bg: #f4f6f9;
+  --ur-surface: #ffffff;
+  --ur-header-bg: #131a26;
+  --ur-header-text: #ffffff;
+  --ur-header-muted: #9aa5b1;
+  --ur-text: #131a26;
+  --ur-text-secondary: #687790;
+  --ur-border: #e6ebf1;
+  --ur-divider: #edf0f4;
+  --ur-green: #3bd671;
+  --ur-green-text: #189e4b;
+  --ur-green-soft: rgba(59, 214, 113, 0.14);
+  --ur-red: #df484a;
+  --ur-red-soft: rgba(223, 72, 74, 0.12);
+  --ur-amber: #f5a623;
+  --ur-amber-text: #c27803;
+  --ur-amber-soft: rgba(245, 166, 35, 0.15);
+  --ur-nodata: #e2e8f0;
+  --ur-radius: 10px;
+  --ur-shadow: 0 4px 20px rgba(19, 26, 38, 0.05);
+
+  /* Override Upptime theme variables */
+  --body-background-color: var(--ur-bg);
+  --body-text-color: var(--ur-text);
+  --card-background-color: var(--ur-surface);
+  --nav-background-color: var(--ur-header-bg);
+  --nav-border-bottom-color: transparent;
+  --nav-current-border-bottom-color: var(--ur-green);
+  --card-border-color: var(--ur-border);
+  --down-border-left-color: var(--ur-red);
+  --down-background-color: #fff5f5;
+  --degraded-border-left-color: var(--ur-amber);
+  --up-border-left-color: var(--ur-green);
+  --tag-color: #ffffff;
+  --tag-up-background-color: var(--ur-green-text);
+  --tag-down-background-color: var(--ur-red);
+  --tag-degraded-background-color: var(--ur-amber-text);
+  --change-background-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ur-bg);
+  color: var(--ur-text);
+  font-family: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  padding-bottom: 4rem;
+}
+
+/* Hide icons & repository URL links as requested */
+.logo img,
+section.live-status img.icon,
+a[href^="https://github.com/MizuiMiduki/BlossomsArchiveStatus"] {
+  display: none !important;
+}
+
+/* Container */
+.container {
+  max-width: 960px !important;
+  margin: 0 auto;
+  padding: 0 1.5rem !important;
+}
+
+/* ==========================================================================
+   Dark Navy Top Navigation (UptimeRobot Signature Header)
+   ========================================================================== */
+nav {
+  background: var(--ur-header-bg) !important;
+  border-bottom: none !important;
+  color: var(--ur-header-text);
+  padding: 0.35rem 0 !important;
+  margin-bottom: 0 !important;
+  box-shadow: 0 2px 12px rgba(19, 26, 38, 0.14);
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+}
+
+nav .logo {
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ur-header-text) !important;
+  font-size: 1.25rem;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  color: var(--ur-header-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.6rem 1rem !important;
+  border-radius: 6px;
+  border-bottom: none !important;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+nav ul li a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+nav ul li a[aria-current="page"] {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-bottom: none !important;
+}
+
+/* ==========================================================================
+   Page Header / Intro
+   ========================================================================== */
+main.container > header {
+  padding: 2.25rem 0 1.25rem;
+  margin-bottom: 0.5rem !important;
+}
+
+main.container > header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ur-text);
+  margin-bottom: 0.4rem;
+}
+
+main.container > header p.lead {
+  font-size: 0.95rem !important;
+  color: var(--ur-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Overall Status Banner (UptimeRobot Hero Card)
+   ========================================================================== */
+main.container > article.up {
+  background: var(--ur-surface);
+  border: 1px solid var(--ur-border) !important;
+  border-left: 1px solid var(--ur-border) !important;
+  border-radius: var(--ur-radius) !important;
+  box-shadow: var(--ur-shadow);
+  padding: 1.4rem 1.75rem !important;
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ur-text);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ur-banner {
+  background: var(--ur-surface);
+  border: 1px solid var(--ur-border);
+  border-radius: var(--ur-radius);
+  box-shadow: var(--ur-shadow);
+  padding: 1.4rem 1.75rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ur-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ur-pulse {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.ur-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: ur-pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.ur-pulse.up {
+  background: var(--ur-green);
+}
+.ur-pulse.up::after {
+  background: var(--ur-green);
+}
+
+.ur-pulse.partial {
+  background: var(--ur-amber);
+}
+.ur-pulse.partial::after {
+  background: var(--ur-amber);
+}
+
+.ur-pulse.down {
+  background: var(--ur-red);
+}
+.ur-pulse.down::after {
+  background: var(--ur-red);
+}
+
+@keyframes ur-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.ur-banner-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ur-text);
+  margin: 0;
+}
+
+.ur-banner-title .ur-hl-up {
+  color: var(--ur-green-text);
+}
+.ur-banner-title .ur-hl-partial {
+  color: var(--ur-amber-text);
+}
+.ur-banner-title .ur-hl-down {
+  color: var(--ur-red);
+}
+
+.ur-banner-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ur-text-secondary);
+  background: var(--ur-bg);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--ur-border);
+  white-space: nowrap;
+}
+
+/* Hide Upptime's default plain banner once enhanced */
+body.ur-has-banner main.container > article.up {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Section Headings & Timeframe Segmented Control
+   ========================================================================== */
+h2 {
+  font-size: 1.2rem;
+  font-weight: 700 !important;
+  color: var(--ur-text);
+  letter-spacing: -0.015em;
+  margin-bottom: 0.85rem !important;
+}
+
+main.container > .f {
+  margin-bottom: 0.9rem;
+  gap: 0.75rem;
+}
+
+main.container > .f h2 {
+  margin: 0 !important;
+}
+
+main.container > .f form.f.r {
+  background: #e9eef5;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+
+main.container > .f form.f.r label {
+  margin: 0 !important;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ur-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  display: block;
+}
+
+main.container > .f form.f.r label:hover {
+  color: var(--ur-text);
+}
+
+main.container > .f form.f.r input:checked + label {
+  background: #ffffff;
+  color: var(--ur-text);
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(19, 26, 38, 0.1);
+}
+
+/* ==========================================================================
+   Services List — UptimeRobot Grouped Card Layout
+   ========================================================================== */
+section.live-status {
+  margin-bottom: 2.25rem;
+  filter: drop-shadow(0 4px 14px rgba(19, 26, 38, 0.05));
+}
+
+section.live-status article.graph {
+  background-color: var(--ur-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ur-border) !important;
+  border-left: 1px solid var(--ur-border) !important;
+  border-radius: 0 !important;
+  margin-top: -1px !important;
+  padding: 1.2rem 1.5rem !important;
+  transition: background-color 0.15s ease;
+  position: relative;
+}
+
+section.live-status article.graph:hover {
+  background-color: #fafcfe !important;
+}
+
+/* First card rounded top */
+section.live-status article.graph:first-of-type {
+  margin-top: 0 !important;
+  border-top-left-radius: var(--ur-radius) !important;
+  border-top-right-radius: var(--ur-radius) !important;
+}
+
+/* Last card before 別枠 rounded bottom */
+section.live-status article.graph:has(+ article a[href$="/history/mizuimiduki-site"]) {
+  border-bottom-left-radius: var(--ur-radius) !important;
+  border-bottom-right-radius: var(--ur-radius) !important;
+}
+
+/* Last card overall rounded bottom */
+section.live-status article.graph:last-of-type {
+  border-bottom-left-radius: var(--ur-radius) !important;
+  border-bottom-right-radius: var(--ur-radius) !important;
+}
+
+/* 別枠 (mizuimiduki.site) — Dedicated Separate UptimeRobot Card */
+section.live-status article.graph:has(a[href$="/history/mizuimiduki-site"]) {
+  margin-top: 3.5rem !important;
+  border-radius: var(--ur-radius) !important;
+}
+
+section.live-status article.graph:has(a[href$="/history/mizuimiduki-site"])::before {
+  content: "別枠";
+  position: absolute;
+  top: -2.25rem;
+  left: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ur-text);
+  border-top: none;
+  padding-top: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Service row header styling (fallback before JS runs & when JS enhances) */
+section.live-status article h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0;
+  color: var(--ur-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+section.live-status article h4 a {
+  color: var(--ur-text);
+  text-decoration: none;
+}
+
+section.live-status article h4 a:hover {
+  color: var(--ur-green-text);
+}
+
+/* Fallback inline stats before JS enhancement */
+section.live-status article > div:not(.ur-row-header):not(.ur-bars-wrap):not(.ur-bars-legend) {
+  font-size: 0.85rem;
+  color: var(--ur-text-secondary);
+  display: inline-block;
+  margin-right: 1.25rem;
+}
+
+/* When JS has enhanced the row, hide Upptime's raw text divs cleanly */
+section.live-status article.ur-enhanced > div.ur-raw-stat {
+  display: none !important;
+}
+
+/* ==========================================================================
+   JS-Enhanced UptimeRobot Service Row Components
+   ========================================================================== */
+section.live-status article h4.ur-h4 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem 0;
+  flex-wrap: wrap;
+}
+
+.ur-site-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ur-text);
+}
+
+.ur-site-sep {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.ur-site-uptime {
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ur-site-uptime.up {
+  color: var(--ur-green-text);
+}
+.ur-site-uptime.degraded {
+  color: var(--ur-amber-text);
+}
+.ur-site-uptime.down {
+  color: var(--ur-red);
+}
+
+.ur-site-rt {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ur-text-secondary);
+  background: var(--ur-bg);
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ur-status-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ur-status-pill .ur-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ur-status-pill.up {
+  color: var(--ur-green-text);
+}
+.ur-status-pill.up .ur-dot {
+  background: var(--ur-green);
+  box-shadow: 0 0 0 3px var(--ur-green-soft);
+}
+
+.ur-status-pill.down {
+  color: var(--ur-red);
+}
+.ur-status-pill.down .ur-dot {
+  background: var(--ur-red);
+  box-shadow: 0 0 0 3px var(--ur-red-soft);
+}
+
+.ur-status-pill.degraded {
+  color: var(--ur-amber-text);
+}
+.ur-status-pill.degraded .ur-dot {
+  background: var(--ur-amber);
+  box-shadow: 0 0 0 3px var(--ur-amber-soft);
+}
+
+/* Daily Uptime Vertical Bars */
+.ur-bars-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  height: 28px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.ur-bar {
+  flex: 1;
+  border-radius: 3px;
+  background: var(--ur-nodata);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.ur-bar.up {
+  background: var(--ur-green);
+}
+
+.ur-bar.degraded {
+  background: var(--ur-amber);
+}
+
+.ur-bar.down {
+  background: var(--ur-red);
+}
+
+.ur-bar.nodata {
+  background: var(--ur-nodata);
+}
+
+.ur-bar:hover {
+  transform: scaleY(1.14);
+  opacity: 0.9;
+  z-index: 5;
+}
+
+/* Floating Tooltip for Bars */
+.ur-tooltip {
+  position: fixed;
+  z-index: 9999;
+  background: #131a26;
+  color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(19, 26, 38, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.12s ease;
+  white-space: nowrap;
+}
+
+.ur-tooltip.visible {
+  opacity: 1;
+}
+
+.ur-tooltip-date {
+  font-weight: 700;
+  color: #e2e8f0;
+  display: block;
+}
+
+.ur-tooltip-status {
+  color: #cbd5e1;
+}
+
+/* Bars Legend Line */
+.ur-bars-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  gap: 0.75rem;
+}
+
+.ur-bars-legend-line {
+  flex: 1;
+  height: 1px;
+  background: var(--ur-divider);
+}
+
+/* ==========================================================================
+   Active Incidents & Past Incidents Cards
+   ========================================================================== */
+section:not(.live-status) article {
+  background: var(--ur-surface) !important;
+  border: 1px solid var(--ur-border) !important;
+  border-left: 4px solid var(--ur-red) !important;
+  border-radius: var(--ur-radius) !important;
+  box-shadow: var(--ur-shadow);
+  padding: 1.15rem 1.4rem !important;
+  margin-bottom: 0.75rem;
+}
+
+section:not(.live-status) article.down-active {
+  background: #fffafa !important;
+  border-color: #f8d7da !important;
+  border-left: 4px solid var(--ur-red) !important;
+}
+
+section:not(.live-status) article.degraded {
+  border-left-color: var(--ur-amber) !important;
+}
+
+section:not(.live-status) article h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ur-text);
+  margin-bottom: 0.25rem;
+}
+
+section:not(.live-status) article .f > div:first-child > div {
+  font-size: 0.84rem;
+  color: var(--ur-text-secondary);
+}
+
+section:not(.live-status) article .f.r a {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ur-text-secondary);
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: var(--ur-bg);
+  border: 1px solid var(--ur-border);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+section:not(.live-status) article:hover .f.r a {
+  color: var(--ur-text);
+  border-color: #cbd5e1;
+}
+
+h3 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ur-text-secondary);
+  opacity: 1 !important;
+  margin: 1.25rem 0 0.6rem !important;
+}
+
+/* ==========================================================================
+   History Detail Page & Incident Detail Page
+   ========================================================================== */
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  background: var(--ur-surface);
+  border: 1px solid var(--ur-border);
+  border-radius: var(--ur-radius);
+  box-shadow: var(--ur-shadow);
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0 2rem !important;
+}
+
+dl dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ur-text-secondary);
+  text-transform: none;
+}
+
+dl dd {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ur-text);
+  margin: 0.15rem 0 0 0 !important;
+}
+
+.tag {
+  border-radius: 999px !important;
+  padding: 0.25rem 0.7rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+  margin-top: 3.5rem !important;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ur-border);
+  font-size: 0.84rem;
+  color: var(--ur-text-secondary);
+  opacity: 1 !important;
+}
+
+footer a {
+  color: var(--ur-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer a:hover {
+  color: var(--ur-text);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem !important;
+  }
+
+  nav .logo {
+    font-size: 1.05rem;
+  }
+
+  nav ul li a {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.85rem;
+  }
+
+  .ur-banner {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .ur-banner-title {
+    font-size: 1.05rem;
+  }
+
+  section.live-status article.graph {
+    padding: 1rem 1.1rem !important;
+  }
+
+  .ur-bars-wrap {
+    height: 24px;
+    gap: 2px;
+  }
+
+  main.container > .f form.f.r label {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.76rem;
+  }
+}
