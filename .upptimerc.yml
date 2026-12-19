@@ -50,8 +50,6 @@ status-website:
   navbar:
     - title: ステータス
       href: /BlossomsArchiveStatus/
-    - title: 公式サイト
-      href: https://blossomsarchive.com
   links:
     - rel: stylesheet
       href: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap
