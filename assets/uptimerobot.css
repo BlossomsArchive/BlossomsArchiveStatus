@@ -379,25 +379,10 @@ section.live-status article.graph:last-of-type {
   border-bottom-right-radius: var(--ur-radius) !important;
 }
 
-/* 別枠 (mizuimiduki.site) — Dedicated Separate UptimeRobot Card */
+/* mizuimiduki.site — Dedicated Separate UptimeRobot Card (no heading label) */
 section.live-status article.graph:has(a[href$="/history/mizuimiduki-site"]) {
-  margin-top: 3.5rem !important;
+  margin-top: 1.5rem !important;
   border-radius: var(--ur-radius) !important;
-}
-
-section.live-status article.graph:has(a[href$="/history/mizuimiduki-site"])::before {
-  content: "別枠";
-  position: absolute;
-  top: -2.25rem;
-  left: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--ur-text);
-  border-top: none;
-  padding-top: 0;
-  opacity: 1;
-  pointer-events: none;
 }
 
 /* Service row header styling (fallback before JS runs & when JS enhances) */
